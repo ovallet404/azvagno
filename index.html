@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr Annie Zavagno | Research & Teaching</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .bg-primary { background-color: #026EB8; }
+        .text-primary { color: #026EB8; }
+        .border-primary { border-color: #026EB8; }
+        .nav-link.active {
+            background-color: #025a9e;
+            color: white;
+            font-weight: 500;
+        }
+        /* Adjust scroll margin for fixed header */
+        section {
+            scroll-margin-top: 80px; 
+        }
+        @media (min-width: 1024px) {
+            section {
+                scroll-margin-top: 20px;
+            }
+        }
+        /* Ensure content doesn't get hidden behind fixed mobile header */
+        body {
+             padding-top: 64px; /* Height of mobile header */
+        }
+        @media (min-width: 1024px) {
+            body {
+                padding-top: 0;
+            }
+        }
+        /* Language Switcher Styles */
+        .lang-switch-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .lang-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        .lang-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #026EB8;
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden bg-primary text-white p-4 flex justify-between items-center fixed top-0 left-0 right-0 z-40 shadow-md">
+        <h1 class="text-lg font-bold">Dr Annie Zavagno</h1>
+        <button id="menu-btn" class="p-2 focus:outline-none focus:bg-blue-700 rounded-md">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Overlay for mobile menu -->
+    <div id="overlay" class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <!-- Main container for the two-column layout -->
+    <div class="flex min-h-screen">
+
+        <!-- Left-side Navigation -->
+        <nav id="navbar" class="w-80 bg-primary text-white p-6 fixed top-0 left-0 h-full flex-col z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+            <div class="flex flex-col h-full">
+                <div>
+                    <div class="flex flex-col items-center mb-10">
+                        <h1 class="text-2xl font-bold text-center">Dr Annie Zavagno</h1>
+                        <p class="text-base text-blue-200 text-center mb-6">Professor of Astrophysics</p>
+                        <div class="flex space-x-3">
+                            <img src="./images/lam.png" alt="Lab Logo 1" style="height:25px;width:auto" class=" logo_lab_azvn rounded-md border-2 border-white/50">
+                            <img src="./images/LOGO_AMU.png" alt="Lab Logo 2"  style="height:25px;width:auto" class="rounded-md border-2 border-white/50">
+                            <img src="./images/Logo_IUF150.png" alt="Lab Logo 3"  style="height:25px;width:auto" class="rounded-md border-2 border-white/50">
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-base" id="nav-links">
+                        <li><a href="#home" class="nav-link block px-4 py-2 rounded-md transition-colors duration-200 hover:bg-blue-700">Home</a></li>
+                        <li><a href="#about" class="nav-link block px-4 py-2 rounded-md transition-colors duration-200 hover:bg-blue-700">About Me</a></li>
+                        <li><a href="#research" class="nav-link block px-4 py-2 rounded-md transition-colors duration-200 hover:bg-blue-700">Research</a></li>
+                        <li><a href="#teaching" class="nav-link block px-4 py-2 rounded-md transition-colors duration-200 hover:bg-blue-700">Teaching</a></li>
+                        <li><a href="#publications" class="nav-link block px-4 py-2 rounded-md transition-colors duration-200 hover:bg-blue-700">Publications</a></li>
+                        <li><a href="#presentations" class="nav-link block px-4 py-2 rounded-md transition-colors duration-200 hover:bg-blue-700">Presentations</a></li>
+                        <li><a href="#outreach" class="nav-link block px-4 py-2 rounded-md transition-colors duration-200 hover:bg-blue-700">Outreach</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Section in Navbar -->
+                <div class="mt-auto">
+                     <ul class="space-y-2 text-sm">
+                        <li class="pt-4 border-t border-white/30">
+                            <h3 class="font-semibold mb-3 px-4 text-blue-100">Contact</h3>
+                            <ul class="space-y-3">
+                                 <li>
+                                    <a href="mailto:annie.zavagno@lam.fr" class="flex items-center px-4 py-1 text-blue-200 hover:text-white transition-colors">
+                                        <i class="fas fa-envelope fa-fw mr-3"></i>
+                                        <span>annie.zavagno@lam.fr</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="tel:+3349195644155" class="flex items-center px-4 py-1 text-blue-200 hover:text-white transition-colors">
+                                        <i class="fas fa-phone fa-fw mr-2"></i>
+                                        <span>+33 (0)4 91 95 64 41 55</span>
+                                    </a>
+                                </li>
+                                 <li>
+                                    <a href="https://orcid.org/0000-0001-9509-7316" target="_blank" class="flex items-center px-4 py-1 text-blue-200 hover:text-white transition-colors">
+                                        <i class="fab fa-orcid fa-fw mr-2"></i>
+                                        <span>ORCID Profile</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex items-center px-4 py-1 text-blue-200 hover:text-white transition-colors">
+                                        <i class="fas fa-file-pdf fa-fw mr-2"></i>
+                                        <span>Download CV (.pdf)</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 lg:ml-80 p-8 md:p-12">
+            
+            <!-- Home Section -->
+            <section id="home" class="mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-8 pb-3 border-b-2 border-primary">Welcome</h2>
+                
+                <!-- Banner Image -->
+                <div class="mb-8">
+                    <img src="./images/banner.png" alt="Astrophysics banner image" style="max-width: 650px;
+    margin: auto;" class="rounded-lg shadow-xl w-full h-auto max-h-[400px] object-cover">
+                </div>
+
+                <!-- Text Content -->
+                <div class="text-lg text-gray-700 leading-relaxed">
+                    <p class="mb-4">
+                        I am a full professor at Aix Marseille Université (AMU) and a Senior Member of the <b>Institut Universitaire de France</b>. I conduct my research at the <b>Laboratoire d'Astrophysique de Marseille</b> (LAM), where I am a member of the GECO research team.
+                    </p>
+                    <p class="mb-4">
+                        My research concerns the formation and impact of high-mass stars. I am interested in how these stars affect their surroundings and potentially trigger the formation of a new generation of stars. I study these processes using multi-wavelength and multi-scale observations from both ground-based and space telescopes, with expertise in the infrared and millimeter domains.
+                    </p>
+                     <p class="mb-6">
+                       My current research projects focus on the small (milliparsec) to intermediate-scale (parsec) impact of high-mass stars on their surroundings.
+                    </p>
+                    <div class="flex items-center gap-4 sm:gap-6 mt-8">
+                         <img src="https://placehold.co/120x70/FFFFFF/026EB8?text=AMU" alt="AMU Logo" class="rounded-md h-16 w-auto" onerror="this.onerror=null;this.src='https://placehold.co/120x70/cccccc/333333?text=Logo';">
+                         <img src="https://placehold.co/120x70/FFFFFF/026EB8?text=IUF" alt="IUF Logo" class="rounded-md h-16 w-auto" onerror="this.onerror=null;this.src='https://placehold.co/120x70/cccccc/333333?text=Logo';">
+                    </div>
+                </div>
+
+                <!-- Program Presentation -->
+                <div class="mt-16 p-6 bg-blue-50 rounded-lg border border-blue-200 shadow-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 id="program-presentation-title" class="text-2xl font-semibold text-gray-800">Program Presentation</h3>
+                        <div class="lang-switch-container">
+                            <span class="text-gray-600 font-medium">FR</span>
+                            <label class="lang-switch">
+                                <input type="checkbox" id="program-lang-toggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <span class="text-gray-600 font-medium">EN</span>
+                        </div>
+                    </div>
+                    <p id="program-presentation-text" class="text-gray-700 leading-relaxed">Les étoiles massives ont un impact majeur sur leur environnement et contrôlent ainsi l’évolution des galaxies. Pourtant les mécanismes qui conduisent à la formation de ces étoiles sont encore débattus. Des sondages récents de notre Galaxie, en imagerie et en spectroscopie, révolutionnent notre vision de ce phénomène. Pour la première fois nous pouvons suivre leur cycle complet de formation. A partir d’une approche multi longueur d’onde et multi échelle, j’étudie ce cycle en incluant les effets de rétroaction de ces étoiles sur leur environnement, effet dont nous venons de démontrer le rôle central de déclencheur pour la formation stellaire à venir. Le but de ce projet est d’obtenir une estimation précise du taux de formation stellaire, paramètre-clé des modèles d’évolution des galaxies.</p>
+                </div>
+            </section>
+            
+            <!-- About Me Section -->
+            <section id="about" class="mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-8 pb-3 border-b-2 border-primary">About Me</h2>
+                <div class="bg-white p-8 rounded-lg border border-gray-200 shadow-sm">
+                    <div class="flex flex-col md:flex-row items-start gap-8 mb-8">
+                        <img src="./images/aboutme.jpg" alt="Dr Annie Zavagno" class="w-full md:w-2/5 h-auto rounded-lg flex-shrink-0 shadow-lg" style="max-height: 450px;
+    width: unset;
+    margin: 0rem 4rem;
+    margin-top: 1.5rem;">
+                        <div class="text-lg text-gray-700 leading-relaxed flex-grow">
+                            <p>Full professor, <a href="http://www.lam.fr" target="_blank" class="text-primary hover:underline">Laboratoire d’Astrophysique de Marseille (LAM)</a>, Aix Marseille Université (AMU), France.</p><br>
+                            <p>Senior member of the <a href="http://www.iufrance.fr/les-membres-de-liuf/membre/1822-annie-zavagno.html" target="_blank" class="text-primary hover:underline">Institut Universitaire de France</a> (2017 – 2022). Position to promote excellence in academic research.</p> <br>
+                            <p>Senior member of the <a href="http://www.iufrance.fr/les-membres-de-liuf/membre/1822-annie-zavagno.html" target="_blank" class="text-primary hover:underline">Institut Universitaire de France</a> (2022 – 2027).</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 my-8 justify-center">
+                        <a href="https://orcid.org/0000-0001-9509-7316" target="_blank" class="inline-flex items-center justify-center bg-primary text-white px-6 py-3 text-lg rounded-md shadow-sm hover:bg-blue-700 transition-colors">
+                            <i class="fab fa-orcid w-6 h-6 mr-3"></i> ORCID Profile
+                        </a>
+                        <a href="#" target="_blank" class="inline-flex items-center justify-center bg-gray-600 text-white px-6 py-3 text-lg rounded-md shadow-sm hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-file-pdf w-6 h-6 mr-3"></i> Full Curriculum Vitae
+                        </a>
+                    </div>
+                    
+                    <div class="mt-10 pt-8 border-t border-gray-200">
+                        <h3 class="text-2xl lg:text-3xl font-semibold mb-4 text-gray-800">Education</h3>
+                        <ul class="list-disc list-inside space-y-3 text-lg text-gray-700 mb-6">
+                            <li>2002: “Habilitation à Diriger des Recherches”, Université de Provence, Marseille, France.</li>
+                            <li>1993: PhD, Astrophysics, Université Paris Diderot (Paris 7), France.</li>
+                            <li>1989: Master, Astrophysics, Université Paris 7 & Observatoire de Paris-Meudon, France.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-10 pt-8 border-t border-gray-200">
+                        <h3 class="text-2xl lg:text-3xl font-semibold mt-4 mb-4 text-gray-800">Fellowships and Awards</h3>
+                        <ul class="list-disc list-inside space-y-3 text-lg text-gray-700 mb-6">
+                            <li>2008 – Present: Awarded Prime d’Excellence Scientifique.</li>
+                            <li>2018: Among the 3 finalists of Grand Prix du Jury de la Recherche en Provence, France.</li>
+                            <li>1996 – 1997: Fellowship from the French Academy of Science.</li>
+                            <li>1994 – 1996: ESA External Fellowship, IFSI-CNR, Rome, Italy.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-10 pt-8 border-t border-gray-200">
+                        <h3 class="text-2xl lg:text-3xl font-semibold mt-4 mb-4 text-gray-800">Memberships of Scientific Societies</h3>
+                        <ul class="list-disc list-inside space-y-3 text-lg text-gray-700 mb-6">
+                            <li>2009: Member, Research Network “Herschel Specialist Astronomical Group in Star Formation”.</li>
+                            <li>2009: Member, Research Network “Herschel Specialist Astronomical Group in Interstellar Dust”.</li>
+                            <li>2000: Member of the Société Française des Spécialistes en Astronomie (SF2A).</li>
+                            <li>2000: Member of the International Astronomical Union (IAU).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Research Section -->
+            <section id="research" class="mb-16 clear-both">
+                <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-8 pb-3 border-b-2 border-primary">Research</h2>
+                
+                
+                
+                <style>
+        /* Custom CSS for the fade effect */
+        .fade-slide {
+            transition: opacity 0.6s ease-in-out;
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .fade-slide.active {
+            opacity: 1;
+        }
+    </style>
+    
+     <div class="relative w-full max-w-4xl mx-auto bg-white rounded-lg shadow-xl overflow-hidden p-6 md:p-8">
+
+        <!-- Title for the slider content -->
+        <!--<h2 class="text-3xl font-bold mb-6 text-center" style="color: #026EB8;">Research</h2>-->
+
+        <!-- Slider Wrapper -->
+        <div class="relative w-full h-[450px] md:h-[350px] lg:h-[300px]">
+
+            <!-- Slide 1: HII regions and High mass star formation -->
+            <div class="fade-slide active flex flex-col md:flex-row items-center justify-center gap-6 p-4">
+                <div class="w-full md:w-1/3">
+                    <img src="./images/star-formation.png" alt="Star Formation" class="rounded-lg w-full h-auto object-cover">
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h4 class="text-2xl font-semibold mb-2" style="color: #026EB8;">HII regions and High mass star formation</h4>
+                    <p class="text-sm md:text-base leading-relaxed text-gray-700">High mass stars form ionized (HII) regions. These regions expand in the interstellar medium and this expansion impacts on the surrounding. This feedback is expected to be both constructive (favoring the formation of a new generation of stars) and destructive (destruction of the surrounding material).</p>
+                    <p class="text-sm md:text-base mt-2 italic text-gray-500">I am interested in the role of this expansion on the properties of the star formation.</p>
+                    <a href="HII_regions_and_High_mass_star_formation.html" class="inline-block mt-4 text-[#026EB8] hover:text-blue-700 hover:underline">Learn more...</a>
+                </div>
+            </div>
+
+            <!-- Slide 2: HII regions and filaments -->
+            <div class="fade-slide flex flex-col md:flex-row items-center justify-center gap-6 p-4">
+                <div class="w-full md:w-1/3">
+                    <img src="./images/filament-regionHII.png" alt="Filaments" class="rounded-lg w-full h-auto object-cover">
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h4 class="text-2xl font-semibold mb-2" style="color: #026EB8;">HII regions and filaments</h4>
+                    <p class="text-sm md:text-base leading-relaxed text-gray-700">Filaments are ubiquitous in the interstellar medium. They host star formation. I am interested in the role of HII regions in the formation of filaments.</p>
+                    <a href="HII_regions_and_filaments.html" target="_blank" class="inline-block mt-4 text-[#026EB8] hover:text-blue-700 hover:underline">Learn more...</a>
+                </div>
+            </div>
+
+            <!-- Slide 3: Big Data and Machine Learning -->
+            <div class="fade-slide flex flex-col md:flex-row items-center justify-center gap-6 p-4">
+                <div class="w-full md:w-1/3">
+                    <img src="./images/BigSF.png" alt="BigSF" class="rounded-lg w-full h-auto object-cover">
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h4 class="text-2xl font-semibold mb-2" style="color: #026EB8;">Big Data and Machine Learning</h4>
+                    <p class="text-sm md:text-base leading-relaxed text-gray-700">A wealth of existing data is available in our Galaxy at all wavelengths. This allows to use these data to learn properties of the sources using Machine Learning (ML) algorithms. We just started a study to see how ML can be used to describe the Galactic Star Formation.</p>
+                    <a href="./images/BigSF_Presentation.pdf" target="_blank" class="inline-block mt-4 text-[#026EB8] hover:text-blue-700 hover:underline">Presentation of BigSF Project</a>
+                    <p class="text-sm md:text-base leading-relaxed text-gray-700">The research project entitled "Star formation with big data and machine learning (BigSF)" proposes to use the very large masses of data available on our Galaxy in order to build, through numerical learning methods, a new empirical model of stellar formation.</p>
+                     <a href="big_data_and_machine_learning.html"  target="_blank" class="inline-block mt-4 text-[#026EB8] hover:text-blue-700 hover:underline">Learn more... </a>
+
+                </div>
+            </div>
+
+            <!-- Slide 4: Distances in the Galaxy -->
+            <div class="fade-slide flex flex-col md:flex-row items-center justify-center gap-6 p-4">
+                <div class="w-full md:w-1/3">
+                    <img src="./images/distance-galaxy.png" alt="Galaxy Distance" class="rounded-lg w-full h-auto object-cover">
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h4 class="text-2xl font-semibold mb-2" style="color: #026EB8;">Distances in the Galaxy</h4>
+                    <p class="text-sm md:text-base leading-relaxed text-gray-700">The <em>Herschel</em> survey of the Galactic Plane has revealed the presence of about 150,000 sources. We have been engaged in a big effort to determine the distances of these sources using available molecular data. The results are presented in a paper (Mège et al. 2020). This opens an important field for the study of star formation in the Galaxy.</p>
+                    <a href="distances_galaxy.html" class="inline-block mt-4 text-[#026EB8] hover:text-blue-700 hover:underline">Learn more...</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+        <a class="absolute top-1/2 -left-4 transform -translate-y-1/2 p-3 text-white rounded-full shadow-lg transition-colors duration-300 cursor-pointer bg-[#026EB8] hover:bg-blue-700" onclick="plusSlides(-1)">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </a>
+        <a class="absolute top-1/2 -right-4 transform -translate-y-1/2 p-3 text-white rounded-full shadow-lg transition-colors duration-300 cursor-pointer bg-[#026EB8] hover:bg-blue-700" onclick="plusSlides(1)">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </a>
+
+        <!-- Slide Indicators -->
+        <div class="text-center mt-6 flex justify-center space-x-2">
+            <span class="dot w-3 h-3 bg-gray-300 rounded-full cursor-pointer hover:bg-gray-400 transition-colors duration-300" onclick="currentSlide(1)"></span>
+            <span class="dot w-3 h-3 bg-gray-300 rounded-full cursor-pointer hover:bg-gray-400 transition-colors duration-300" onclick="currentSlide(2)"></span>
+            <span class="dot w-3 h-3 bg-gray-300 rounded-full cursor-pointer hover:bg-gray-400 transition-colors duration-300" onclick="currentSlide(3)"></span>
+            <span class="dot w-3 h-3 bg-gray-300 rounded-full cursor-pointer hover:bg-gray-400 transition-colors duration-300" onclick="currentSlide(4)"></span>
+        </div>
+
+    </div>
+
+    <script>
+        let slideIndex = 1;
+
+        // Show the initial slide
+        showSlides(slideIndex);
+
+        // Function to move to the next/previous slide
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        // Function to jump to a specific slide
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        // Main function to display the correct slide
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("fade-slide");
+            let dots = document.getElementsByClassName("dot");
+
+            // Wrap around from the end to the beginning and vice versa
+            if (n > slides.length) {
+                slideIndex = 1;
+            }
+            if (n < 1) {
+                slideIndex = slides.length;
+            }
+
+            // Remove 'active' class from all slides and dots
+            for (i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+                dots[i].classList.remove('bg-[#026EB8]');
+                dots[i].classList.add('bg-gray-300');
+            }
+
+            // Add 'active' class to the current slide and highlight the current dot
+            slides[slideIndex - 1].classList.add('active');
+            dots[slideIndex - 1].classList.remove('bg-gray-300');
+            dots[slideIndex - 1].classList.add('bg-[#026EB8]');
+        }
+    </script>
+                
+                
+                
+
+                <!--<div class="mb-12 p-6 bg-white rounded-lg border border-gray-200 shadow-sm">-->
+                <!--    <div class="flex flex-col sm:flex-row items-center gap-6">-->
+                <!--        <img src="https://placehold.co/120x80/026EB8/FFFFFF?text=Logo" alt="Académie des sciences logo" class="w-32 h-auto rounded-lg flex-shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/120x80/cccccc/333333?text=Logo';">-->
+                <!--        <div class="flex-grow">-->
+                <!--            <a href="https://public.weconext.eu/academie-sciences/2014-04-01b/video_id_003/index.html" target="_blank" class="text-xl text-primary hover:underline font-semibold" id="presentation-title-research">Induced Star Formation</a>-->
+                <!--            <p class="text-lg text-gray-600 mt-1">General presentation at the Académie des sciences (2014)</p>-->
+                <!--        </div>-->
+                <!--        <div class="lang-switch-container">-->
+                <!--            <span class="text-gray-600">FR</span>-->
+                <!--            <label class="lang-switch">-->
+                <!--                <input type="checkbox" id="lang-toggle-research" checked>-->
+                <!--                <span class="slider"></span>-->
+                <!--            </label>-->
+                <!--            <span class="text-gray-600">EN</span>-->
+                <!--        </div>-->
+                <!--    </div>-->
+                <!--</div>-->
+
+                <!--<div class="space-y-16">-->
+                    <!-- HII regions and High mass star formation -->
+                <!--    <div class="flex flex-col md:flex-row items-start gap-8">-->
+                <!--        <img src="https://placehold.co/250x180/cccccc/333333?text=Star+Formation" alt="Star Formation" class="w-full md:w-64 h-auto rounded-lg shadow-md flex-shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/250x180/cccccc/333333?text=Star+Formation';">-->
+                <!--        <div class="flex-grow">-->
+                <!--            <h3 class="text-2xl lg:text-3xl font-semibold mb-3 text-gray-800">HII Regions and High-Mass Star Formation</h3>-->
+                <!--            <p class="text-lg text-gray-700 leading-relaxed mb-3">High-mass stars form ionized (HII) regions. These regions expand in the interstellar medium, and this expansion impacts the surroundings. This feedback is expected to be both constructive (favoring the formation of a new generation of stars) and destructive (destruction of the surrounding material).</p>-->
+                <!--            <p class="text-lg text-gray-700 leading-relaxed mb-4 italic">I am interested in the role of this expansion on the properties of star formation.</p>-->
+                <!--            <a href="#" class="text-primary hover:underline font-semibold text-lg">Learn more...</a>-->
+                <!--        </div>-->
+                <!--    </div>-->
+
+                    <!-- HII regions and filaments -->
+                <!--    <div class="flex flex-col md:flex-row items-start gap-8">-->
+                <!--        <img src="https://placehold.co/250x180/cccccc/333333?text=Filaments" alt="Filament Region" class="w-full md:w-64 h-auto rounded-lg shadow-md flex-shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/250x180/cccccc/333333?text=Filaments';">-->
+                <!--        <div class="flex-grow">-->
+                <!--            <h3 class="text-2xl lg:text-3xl font-semibold mb-3 text-gray-800">HII Regions and Filaments</h3>-->
+                <!--            <p class="text-lg text-gray-700 leading-relaxed mb-3">Filaments are ubiquitous in the interstellar medium. They host star formation.</p>-->
+                <!--            <p class="text-lg text-gray-700 leading-relaxed mb-4 italic">I am interested in the role of HII regions in the formation of filaments.</p>-->
+                <!--            <a href="#" target="_blank" class="text-primary hover:underline font-semibold text-lg">Learn more...</a>-->
+                <!--        </div>-->
+                <!--    </div>-->
+
+                    <!-- Big Data and Machine Learning -->
+                <!--    <div class="flex flex-col md:flex-row items-start gap-8">-->
+                <!--        <img src="https://placehold.co/250x180/cccccc/333333?text=Big+Data" alt="Big Data SF" class="w-full md:w-64 h-auto rounded-lg shadow-md flex-shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/250x180/cccccc/333333?text=Big+Data';">-->
+                <!--        <div class="flex-grow">-->
+                <!--            <h3 class="text-2xl lg:text-3xl font-semibold mb-3 text-gray-800">Big Data and Machine Learning</h3>-->
+                <!--            <p class="text-lg text-gray-700 leading-relaxed mb-3">A wealth of existing data is available in our Galaxy at all wavelengths. This allows us to use these data to learn properties of the sources using Machine Learning (ML) algorithms. We just started a study to see how ML can be used to describe Galactic Star Formation.</p>-->
+                <!--            <a href="#" class="text-primary hover:underline font-semibold text-lg">Learn more...</a>-->
+                <!--        </div>-->
+                <!--    </div>-->
+                <!--</div>-->
+
+                <!-- Major Collaborations -->
+                <div class="mt-16 pt-10 border-t border-gray-200">
+                    <h3 class="text-3xl font-semibold mb-6 text-gray-800">Major Collaborations</h3>
+                    <ul class="list-disc list-inside space-y-3 text-lg text-gray-700">
+                        <li><span class="italic">Dupé, Schisano, Molinari, Brescia et al. Machine Learning for astrophysics.</span></li>
+                        <li><span class="italic">André, Schuller, Peretto et al. ArTéMiS view of high mass stars forming regions.</span></li>
+                        <li><span class="italic">Motte, Zavagno, Bontemps et al. The <em class="italic">Herschel</em> Survey of OB Young Stars (<a href="http://www.herschel.fr/cea/hobys/en/" target="_blank" class="text-primary hover:underline">HOBYS</a>), France</span></li>
+                        <li><span class="italic">Molinari et al. The <em class="italic">Herschel</em> Infrared Galactic Plane survey <a href="https://hi-gal.ifsi-roma.inaf.it/higal/" target="_blank" class="text-primary hover:underline">Hi-GAL</a>, INAF, Italy.</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Teaching Section -->
+            <section id="teaching" class="mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-8 pb-3 border-b-2 border-primary">Teaching & Supervision</h2>
+                
+                <div class="mb-12">
+                    <h3 class="text-2xl lg:text-3xl font-semibold text-gray-800 mb-4">Supervision</h3>
+                    <p class="text-lg text-gray-700 mb-4">Supervision of graduate students and postdoctoral fellows (2002 - Present)</p>
+                    <ul class="list-disc list-inside space-y-3 text-lg text-gray-700">
+                        <li>9 Postdocs</li>
+                        <li>8 PhD students</li>
+                        <li>8 Master Students (4 to 6 months internships, including 3 engineers terminal internships)</li>
+                        <li>6 Software engineers</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl lg:text-3xl font-semibold text-gray-800 mb-4">Teaching Activities</h3>
+                    <ul class="list-disc list-inside space-y-3 text-lg text-gray-700">
+                        <li><strong>1997 - 2020:</strong> L1 – Classical mechanics, AMU, France. With innovative pedagogy (inverted classes)</li>
+                        <li><strong>Since 2018:</strong> L1 – Mathematics for Physics, AMU, France. With innovative pedagogy (inverted classes)</li>
+                        <li><strong>1997 – 2002:</strong> L1 – Mathematics for Physics, AMU, France</li>
+                        <li><strong>2014 – 2016 & 2020 - Present:</strong> Master 1 – Astrophysics, AMU, France</li>
+                        <li><strong>2008 – 2016:</strong> Master 2 – Astrophysics, AMU, France</li>
+                        <li><strong>Since 2019:</strong> Master of Physics (M1 & M2 students) : Scientific Watch: Science Projects on Star Formation, Galactic Filaments, etc.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Publications Section -->
+            <section id="publications" class="mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-8 pb-3 border-b-2 border-primary">Publications</h2>
+
+                <!-- Link to full list -->
+                
+
+                    <div class="mb-12 p-6 bg-blue-50 rounded-lg border border-blue-200">
+                                <img src="./images/ads_logo_medium_dark_trans_background.png" alt="ads logo no background" style="
+                                                                                                                    max-width: 250px;
+                                                                                                                    height: auto;
+                                                                                                                    margin: auto;
+                                                                                                                    border-radius: 0.375rem;
+                                                                                                                    border-color: rgb(255 255 255 / 0.5);
+                                                                                                                    /* border-width: 2px; */
+                                                                                                                    background: #026EB880;
+                                                                                                                    margin-top: 5px;
+                                                                                                                    margin-bottom: 20px;
+                                                                                                                    position: absolute;
+                                                                                                                    right: 85px;
+                                                                                                                    /* top: 5px; */
+                                                                                                                    z-index: 0;
+                                                                                                                    opacity: 0.4;
+                                                                                                                    "><div class="columns-flex" style="
+                                                                                                                    position: relative;
+                                                                                                                    z-index: 1;
+                                                                                                                ">
+                                
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">Full Publication List</h3>
+                        <p class="mb-4 text-lg text-gray-600">For a complete and up-to-date list of my work and metrics, please visit my ORCID profile.</p>
+                        <a href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&amp;fq_database=database%3A%20astronomy&amp;p_=0&amp;q=author%3A(%22Zavagno%2C%20A.%22)&amp;sort=date%20desc%2C%20bibcode%20desc" target="_blank" class="inline-flex items-center justify-center bg-primary text-white font-semibold px-5 py-2.5 rounded-md hover:bg-blue-700 transition-colors text-lg">
+                              List of scientific productions on NASA ADS Website
+                        </a>
+                                            <a href="https://ui.adsabs.harvard.edu/search/q=%20%20author%3A%22zavagno%2C%20A%22%20or%20orcid%3A0000-0001-9509-7316&amp;sort=date%20desc%2C%20bibcode%20desc/metrics" target="_blank" class="inline-flex items-center justify-center bg-primary text-white font-semibold px-5 py-2.5 rounded-md hover:bg-blue-700 transition-colors text-lg">
+                            Metrics ADS
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Most Relevant Publications -->
+                <h3 class="text-3xl font-semibold text-gray-800 mb-6">Most Relevant Publications</h3>
+                <div class="space-y-10">
+                    <!-- Publication 1 -->
+                    <div>
+                        <p class="text-lg text-gray-800 leading-relaxed">
+                            <strong class="font-semibold text-xl">Supervised machine learning on Galactic filaments. Revealing the filamentary structure of the Galactic interstellar medium</strong><br>
+                            <em class="text-gray-600">Zavagno, Dupé, Bensaid et al. 2023, A&A, 669, A120</em>
+                        </p>
+                        <p class="mt-3 text-lg text-gray-700">Use of machine learning to study the filamentary structure of the Galactic interstellar medium.</p>
+                        <a href="https://ui.adsabs.harvard.edu/abs/2023A%26A...669A.120Z/abstract" target="_blank" class="text-base text-primary hover:underline font-medium">Bibliographic information on ADS</a>
+                    </div>
+                    <!-- Publication 2 -->
+                    <div>
+                        <p class="text-lg text-gray-800 leading-relaxed">
+                            <strong class="font-semibold text-xl">H II regions and high-mass starless clump candidates II. Fragmentation and induced star formation at 0.025 pc scale</strong><br>
+                            <em class="text-gray-600">Zhang, Zavagno, Lopez-Sepulcre et al. 2021, A&A, 646, A25</em>
+                        </p>
+                        <p class="mt-3 text-lg text-gray-700">Cores fragmentation in high mass star formation as a function of the environment. ALMA data, high resolution, probed spatial scale 0.025 pc (5600 AU).</p>
+                        <a href="https://ui.adsabs.harvard.edu/abs/2021A%26A...646A..25Z/abstract" target="_blank" class="text-base text-primary hover:underline font-medium">Bibliographic information on ADS</a>
+                    </div>
+                    <!-- Publication 3 -->
+                    <div>
+                        <p class="text-lg text-gray-800 leading-relaxed">
+                            <strong class="font-semibold text-xl">Spatial distribution of star formation related to ionized regions throughout the inner Galactic plane</strong><br>
+                            <em class="text-gray-600">Zavagno, Russeil, Motte et al. 2010, A&A, 518, L81</em>
+                        </p>
+                        <p class="mt-3 text-lg text-gray-700">First Herschel view on star formation around RCW 120. High mediatic impact.</p>
+                        <a href="https://ui.adsabs.harvard.edu/abs/2017A%26A...605A..35P/abstract" target="_blank" class="text-base text-primary hover:underline font-medium">Bibliographic information on ADS</a> 
+                        <span class="text-gray-400 mx-1">|</span>
+                        <a href="https://sci.esa.int/web/herschel/-/46978-herschel-unveils-rare-massive-stars-in-the-act-of-forming" target="_blank" class="text-base text-primary hover:underline font-medium">ESA Press Release</a>
+                    </div>
+                </div>
+                
+                <!-- Metrics -->
+                <div class="mt-12 pt-8 border-t border-gray-200">
+                    <h3 class="text-3xl font-semibold text-gray-800 mb-4">Metrics Summary</h3>
+                   <div style="display:flex;flex-direction:row">
+                    <img src="./images/metric.png" border="0" hspace="10" align="left">
+                    <ul class="list-disc list-inside space-y-2 text-lg text-gray-700" style="    align-items: flex-start;
+    justify-content: center;
+    display: flex
+;
+    flex-direction: column;
+    padding-left: 5px;">
+                        <li><strong>Publications:</strong> 195 papers (142 A-ranked)</li>
+                        <li><strong>h-index:</strong> 57 (ADS)</li>
+                        <li><strong>Citations:</strong> &gt; 13,500 (ADS)</li>
+                    </ul>
+                </div>
+                </div>
+            </section>
+
+            <!-- Presentations Section -->
+            <section id="presentations" class="mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-6 pb-3 border-b-2 border-primary">Recent Presentations</h2>
+                <ul class="list-disc list-inside space-y-3 text-lg text-gray-700">
+                    <li>"Augmenting Cognition: From Lab to Classroom." Keynote address at the International Conference on Learning Sciences, London, UK (July 2024).</li>
+                    <li>"Optimizing Retrieval Practice with Adaptive Spacing." Invited talk at the Psychonomic Society Annual Meeting, Boston, MA (November 2023).</li>
+                    <li>"The Future of Collaborative Learning Tools." Talk at the ACM Conference on Human Factors in Computing Systems (CHI), Hamburg, Germany (April 2023).</li>
+                </ul>
+            </section>
+
+            <!-- Outreach Section -->
+            <section id="outreach" class="scroll-mt-20">
+                <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-8 pb-3 border-b-2 border-primary">Outreach</h2>
+                <div class="space-y-12">
+                    <div>
+                        <h3 class="text-3xl font-semibold text-gray-800 mb-6">Dissemination of Scientific Culture</h3>
+                        <ul class="list-disc list-inside space-y-4 text-lg text-gray-700">
+                            <li><a href="https://www.provence-corse.cnrs.fr/fr/personne/annie-zavagno" target="_blank" class="text-primary hover:underline">Sciences Taille XX Elles</a>: Promotion of women in Sciences (Marseille-March 2024).</li>
+                            <li><a href="https://utl.univ-amu.fr/" target="_blank" class="text-primary hover:underline">Université du Temps Libre (AMU)</a>: Conference on Star formation: New results from the JWST (Marseille-December 2023).</li>
+                            <li><a href="https://echappeesinattendues.cnrs.fr/event/les-mysteres-de-lunivers/" target="_blank" class="text-primary hover:underline">Les échapées inatendues du CNRS</a>: Conference on Machine learning and star formation (Marseille-December 2023).</li>
+                            <li><a href="https://tv.imbe.fr/portfolio_page/27-septembre-2023-les-filaments-interstellaires-hotes-de-la-formation-des-etoiles/" target="_blank" class="text-primary hover:underline">Endoume Conferences (AMU)</a>: Conference on Galactic interstellar filaments (video).</li>
+                            <li><a href="https://upop.info/11-09-23-mairie-17-61-la-canebiere-la-formation-des-etoiles-annie-zavagno-astrophysique/" target="_blank" class="text-primary hover:underline">Université Populaire Marseille Métropole (UPOP)</a>: Conference on Galactic Star formation (video).</li>
+                            <li>Nuit européenne des chercheurs (Marseille-September 2020 & 2019).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-semibold text-gray-800 mb-6">Press & Media</h3>
+                        <ul class="list-disc list-inside space-y-4 text-lg text-gray-700">
+                            <li><a href="https://www.radionet-org.eu/radionet/from-observation-to-dissemination-radionet-transnational-user-a-zavagno-reports/" target="_blank" class="text-primary hover:underline">RadioNet Transnational user A. Zavagno reports</a>: From observation to dissemination (2019).</li>
+                            <li><a href="https://www.futura-sciences.com/sciences/actualites/astronomie-naissent-etoiles-massives-7527/" target="_blank" class="text-primary hover:underline">Futura Science</a>: Où naissent les étoiles massives ? (2015).</li>
+                            <li><a href="https://www.sciencesetavenir.fr/espace/herschel-eclaire-la-naissance-des-etoiles-massives_33121" target="_blank" class="text-primary hover:underline">Science et Avenir</a>: Herschel éclaire la naissance des étoiles massives (2010).</li>
+                            <li><a href="https://www.lemonde.fr/planete/article/2010/05/14/la-naissance-d-une-etoile-massive-une-enigme-cosmique_1351592_3244.html" target="_blank" class="text-primary hover:underline">Le Monde</a>: La naissance d'une étoile massive, une énigme cosmique (2010).</li>
+                            <li><a href="https://ici.radio-canada.ca/nouvelle/472431/galaxies-bulbe" target="_blank" class="text-primary hover:underline">Radio Canada</a>: Au coeur de la formation des étoiles (2010).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile menu elements
+            const menuBtn = document.getElementById('menu-btn');
+            const navbar = document.getElementById('navbar');
+            const overlay = document.getElementById('overlay');
+            const navLinks = navbar.querySelectorAll('a');
+
+            // Language switcher for Research section
+            const langToggleResearch = document.getElementById('lang-toggle-research');
+            const presentationTitleResearch = document.getElementById('presentation-title-research');
+            const translationsResearch = {
+                en: "Induced Star Formation",
+                fr: "La formation stellaire induite"
+            };
+
+            // Language switcher for Program Presentation section
+            const programLangToggle = document.getElementById('program-lang-toggle');
+            const programPresentationTitle = document.getElementById('program-presentation-title');
+            const programPresentationText = document.getElementById('program-presentation-text');
+            const translationsProgram = {
+                en: {
+                    title: "Program Presentation",
+                    text: "Massive stars have a major impact on their environment and thus control the evolution of galaxies. However, the mechanisms that lead to the formation of these stars are still debated. Recent surveys of our Galaxy, in imaging and spectroscopy, are revolutionizing our vision of this phenomenon. For the first time, we can follow their complete formation cycle. Using a multi-wavelength and multi-scale approach, I study this cycle by including the feedback effects of these stars on their environment, an effect for which we have just demonstrated the central role as a trigger for future star formation. The goal of this project is to obtain a precise estimate of the star formation rate, a key parameter in galaxy evolution models."
+                },
+                fr: {
+                    title: "Présentation du Programme",
+                    text: "Les étoiles massives ont un impact majeur sur leur environnement et contrôlent ainsi l’évolution des galaxies. Pourtant les mécanismes qui conduisent à la formation de ces étoiles sont encore débattus. Des sondages récents de notre Galaxie, en imagerie et en spectroscopie, révolutionnent notre vision de ce phénomène. Pour la première fois nous pouvons suivre leur cycle complet de formation. A partir d’une approche multi longueur d’onde et multi échelle, j’étudie ce cycle en incluant les effets de rétroaction de ces étoiles sur leur environnement, effet dont nous venons de démontrer le rôle central de déclencheur pour la formation stellaire à venir. Le but de ce projet est d’obtenir une estimation précise du taux de formation stellaire, paramètre-clé des modèles d’évolution des galaxies."
+                }
+            };
+
+            function openMenu() {
+                navbar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            }
+
+            function closeMenu() {
+                navbar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+            
+            function setResearchLanguage() {
+                if (langToggleResearch.checked) {
+                    presentationTitleResearch.textContent = translationsResearch.en;
+                } else {
+                    presentationTitleResearch.textContent = translationsResearch.fr;
+                }
+            }
+
+            function setProgramLanguage() {
+                if (programLangToggle.checked) {
+                    programPresentationTitle.textContent = translationsProgram.en.title;
+                    programPresentationText.textContent = translationsProgram.en.text;
+                } else {
+                    programPresentationTitle.textContent = translationsProgram.fr.title;
+                    programPresentationText.textContent = translationsProgram.fr.text;
+                }
+            }
+
+            menuBtn.addEventListener('click', openMenu);
+            overlay.addEventListener('click', closeMenu);
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                   // Allow smooth scrolling to work before closing the menu
+                    setTimeout(closeMenu, 100);
+                });
+            });
+            
+            langToggleResearch.addEventListener('change', setResearchLanguage);
+            programLangToggle.addEventListener('change', setProgramLanguage);
+
+
+            // Scrollspy
+            const sections = document.querySelectorAll('section');
+            const navLinkElements = document.querySelectorAll('#nav-links a');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinkElements.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-40% 0px -60% 0px' });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Set initial active link for the home section
+            const homeLink = document.querySelector('a[href="#home"]');
+            if (homeLink) homeLink.classList.add('active');
+            
+            // Set initial languages
+            setResearchLanguage();
+            setProgramLanguage();
+        });
+    </script>
+</body>
+</html>
